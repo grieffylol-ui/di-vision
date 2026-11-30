@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="DI-VISION — Open Source Intelligence and digital research community.">
+  <title>DI-VISION — Intelligence, Beyond the Surface</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #0c0c0d;
+      --red: #e62336;
+      --red-dim: #8d1724;
+      --text: #f2f2f2;
+      --muted: #858585;
+      --line: rgba(230, 35, 54, .23);
+      --mono: "DM Mono", monospace;
+      --sans: "Space Grotesk", sans-serif;
+    }
+
+    :root { color-scheme: dark; accent-color: var(--red); }
+    ::selection { background: rgba(230, 35, 54, .35); color: #fff; }
+    a:visited { color: inherit; }
+    button, input, select, textarea { accent-color: var(--red); }
+    button:focus-visible, a:focus-visible {
+      outline: 1px solid var(--red);
+      outline-offset: 4px;
+    }
+    input:-webkit-autofill, input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #f2f2f2;
+      -webkit-box-shadow: 0 0 0 1000px #0c0c0d inset;
+      caret-color: var(--red);
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #6f1722; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--sans); overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+      opacity: .13;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .intro {
+      position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+      background: #030303; padding: 28px; transition: opacity .8s ease, visibility .8s ease;
+    }
+    .intro.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-inner { width: min(760px, 100%); text-align: center; }
+    .intro-tag { color: var(--red); font: 11px var(--mono); letter-spacing: .28em; margin-bottom: 30px; }
+    .logo { display: block; width: min(650px, 100%); max-height: 390px; object-fit: contain; margin: 0 auto 34px; filter: drop-shadow(0 0 18px rgba(230,35,54,.12)); }
+    .enter {
+      border: 1px solid var(--red); background: transparent; color: white; cursor: pointer;
+      padding: 15px 34px; font: 12px var(--mono); letter-spacing: .2em; text-transform: uppercase;
+      transition: .25s ease; position: relative; overflow: hidden;
+    }
+    .enter:hover { background: var(--red); box-shadow: 0 0 30px rgba(230,35,54,.25); }
+    .intro-foot { color: #555; font: 10px var(--mono); letter-spacing: .16em; margin-top: 25px; }
+    .site { opacity: 0; transition: opacity .8s ease; }
+    .site.visible { opacity: 1; }
+    header {
+      height: 78px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 7vw; border-bottom: 1px solid rgba(255,255,255,.07);
+      position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+      background: rgba(5,5,5,.65); backdrop-filter: blur(14px);
+    }
+    .wordmark { font-weight: 700; letter-spacing: .16em; font-size: 15px; }
+    .wordmark span { color: var(--red); }
+    nav { display: flex; align-items: center; gap: 30px; }
+    nav a { color: #aaa; font: 10px var(--mono); letter-spacing: .13em; transition: color .2s; }
+    nav a:hover { color: var(--red); }
+    .nav-join { color: white; border: 1px solid var(--red); padding: 11px 16px; }
+    .hero {
+      min-height: 760px; height: 100vh; max-height: 1000px; display: flex; align-items: center;
+      padding: 120px 12vw 80px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse at 75% 48%, rgba(119,12,25,.17), transparent 42%),
+                  linear-gradient(110deg, #050505 55%, #090607);
+    }
+    .hero::after {
+      content: "DI-VISION"; position: absolute; right: -4vw; bottom: -5vw;
+      font-size: clamp(100px, 20vw, 280px); font-weight: 700; letter-spacing: -.09em;
+      color: rgba(255,255,255,.018); white-space: nowrap; pointer-events: none;
+    }
+    .hero-content { max-width: 760px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--red); font: 11px var(--mono); letter-spacing: .24em; margin-bottom: 26px; }
+    h1 { font-size: clamp(48px, 7.8vw, 100px); line-height: .96; letter-spacing: -.065em; margin: 0; font-weight: 600; }
+    h1 span { color: var(--red); }
+    .hero-copy { max-width: 510px; color: #999; line-height: 1.8; font-size: 15px; margin: 30px 0 34px; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+      padding: 0 22px; font: 11px var(--mono); letter-spacing: .13em; text-transform: uppercase;
+      border: 1px solid var(--red); transition: .25s;
+    }
+    .button.primary { background: var(--red); color: white; }
+    .button.primary:hover { background: #ff3046; box-shadow: 0 0 28px rgba(230,35,54,.22); }
+    .button.secondary { color: #ddd; border-color: #444; }
+    .button.secondary:hover { border-color: var(--red); color: white; }
+    .hero-index { position: absolute; right: 7vw; bottom: 55px; color: #555; font: 10px var(--mono); letter-spacing: .16em; }
+    .status { display: flex; align-items: center; gap: 10px; color: #777; font: 10px var(--mono); letter-spacing: .12em; margin-top: 56px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); }
+    section.content { padding: 110px 12vw; border-top: 1px solid rgba(255,255,255,.07); }
+    .section-label { color: var(--red); font: 10px var(--mono); letter-spacing: .2em; margin-bottom: 20px; }
+    h2 { font-size: clamp(32px, 4vw, 52px); letter-spacing: -.05em; margin: 0 0 20px; }
+    .section-copy { color: #929292; max-width: 650px; line-height: 1.85; font-size: 15px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
+    .card { background: linear-gradient(145deg, #101011, #090909); border: 1px solid #222; padding: 27px; min-height: 190px; }
+    .card-number { color: var(--red); font: 11px var(--mono); }
+    .card h3 { font-size: 18px; margin: 24px 0 10px; }
+    .card p { color: #858585; font-size: 13px; line-height: 1.7; margin: 0; }
+    .join-panel { border: 1px solid var(--line); padding: 55px; background: radial-gradient(ellipse at 100% 0%, rgba(230,35,54,.10), transparent 50%), #0a0909; }
+    .join-panel h2 { max-width: 650px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 30px 7vw; border-top: 1px solid #1b1b1b; color: #666; font: 10px var(--mono); letter-spacing: .12em; }
+    footer span:last-child { color: var(--red-dim); }
+    @media (max-width: 760px) {
+      header { padding: 0 6vw; height: 68px; }
+      nav { gap: 14px; } nav a:not(.nav-join) { display: none; }
+      .hero { min-height: 690px; padding: 120px 7vw 80px; }
+      section.content { padding: 80px 7vw; }
+      .cards { grid-template-columns: 1fr; }
+      .join-panel { padding: 32px 24px; }
+      footer { padding: 25px 7vw; flex-direction: column; }
+      .logo { max-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro" id="intro">
+    <div class="intro-inner">
+      <div class="intro-tag">INDEPENDENT INTELLIGENCE NETWORK</div>
+      <img class="logo" src="assets/division-logo.png" alt="DI-VISION ASCII logo">
+      <button class="enter" id="enterButton">Click to enter</button>
+      <div class="intro-foot">ACCESS THE NETWORK&nbsp;&nbsp; / &nbsp;&nbsp; EST. 2026</div>
+    </div>
+  </div>
+
+  <div class="site" id="site">
+    <header>
+      <a class="wordmark" href="#home">DI<span>-</span>VISION</a>
+      <nav>
+        <a href="#about">ABOUT</a>
+        <a href="#owner">ABOUT ME</a>
+        <a href="#focus">FOCUS</a>
+        <a href="#community">COMMUNITY</a>
+        <a class="nav-join" href="https://discord.gg/pzkPWKDHV9" target="_blank" rel="noopener">JOIN DISCORD ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <div class="eyebrow">OPEN SOURCE INTELLIGENCE / DIGITAL RESEARCH</div>
+          <h1>SEE BEYOND<br><span>THE SURFACE.</span></h1>
+          <p class="hero-copy">Information is everywhere. Learn how to find it, verify it, and understand the bigger picture. Welcome to DI-VISION — an independent community built around responsible open-source research.</p>
+          <div class="actions">
+            <a class="button primary" href="https://discord.gg/pzkPWKDHV9" target="_blank" rel="noopener">Join our community ↗</a>
+            <a class="button secondary" href="#about">Explore DI-VISION</a>
+          </div>
+          <div class="status"><span class="dot"></span> NETWORK STATUS: ONLINE</div>
+        </div>
+        <div class="hero-index">01 / INTELLIGENCE STARTS WITH QUESTIONS</div>
+      </section>
+
+      <section class="content" id="about">
+        <div class="section-label">01 — WHO WE ARE</div>
+        <h2>Look closer. Think deeper.</h2>
+        <p class="section-copy">DI-VISION is a community for people interested in open-source intelligence, digital investigation, and research techniques. We value curiosity, verification, privacy, and responsible use of publicly available information.</p>
+      </section>
+
+
+      <section class="content" id="owner">
+        <div class="section-label">OWNER PROFILE</div>
+        <h2>About me.</h2>
+        <div class="cards" style="grid-template-columns: minmax(0, 520px);">
+          <article class="card">
+            <div class="card-number">[ DI-VISION / ADMINISTRATION ]</div>
+            <h3>Owner</h3>
+            <p style="color:#e62336; font-family:var(--mono); letter-spacing:.12em;">CURTSSY</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content" id="focus">
+        <div class="section-label">02 — AREAS OF INTEREST</div>
+        <h2>Research with purpose.</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-number">[ 01 ]</div>
+            <h3>Open-source research</h3>
+            <p>Discover and assess information from public, legitimate sources.</p>
+          </article>
+          <article class="card">
+            <div class="card-number">[ 02 ]</div>
+            <h3>Digital verification</h3>
+            <p>Build careful research habits and evaluate the reliability of online information.</p>
+          </article>
+          <article class="card">
+            <div class="card-number">[ 03 ]</div>
+            <h3>Tools & learning</h3>
+            <p>Share educational resources, workflows, and responsible investigation practices.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content" id="community">
+        <div class="join-panel">
+          <div class="section-label">03 — THE COMMUNITY</div>
+          <h2>Curiosity is the starting point.</h2>
+          <p class="section-copy">Join DI-VISION to learn, exchange knowledge, and explore the world of open-source intelligence with a community that takes responsible research seriously.</p>
+          <div class="actions" style="margin-top:30px">
+            <a class="button primary" href="https://discord.gg/pzkPWKDHV9" target="_blank" rel="noopener">Click to join Discord ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><span>© 2026 DI-VISION. ALL RIGHTS RESERVED.</span><span>SEE BEYOND THE SURFACE.</span></footer>
+  </div>
+
+  <script>
+    const enterButton = document.getElementById('enterButton');
+    const intro = document.getElementById('intro');
+    const site = document.getElementById('site');
+    enterButton.addEventListener('click', () => {
+      intro.classList.add('hidden');
+      site.classList.add('visible');
+      document.body.style.overflow = 'auto';
+    });
+    document.body.style.overflow = 'hidden';
+  </script>
+</body>
+</html>
